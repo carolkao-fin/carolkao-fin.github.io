@@ -75,7 +75,7 @@ button.tile{cursor:pointer}
 .tile:nth-child(even) .ic{border-radius:54% 46% 48% 52%/46% 54% 46% 54%}
 button.tile:hover .ic,a.tile:hover .ic{transform:translateY(-5px)}
 .red{background:#dd4a33}.blue{background:#1f6f9c}.green{background:#2f8a53}.gold{background:#ffc83d;color:#4a3000}.wood{background:#99653a}
-.tile b{font:400 18px/1.35 var(--round)}
+.tile b{font:400 18px/1.35 var(--round);overflow-wrap:anywhere;max-width:100%}
 .tile small{font-size:14px;color:var(--soft)}
 .tile small.win{background:#ffc83d;color:#3b2700;border-radius:12px;padding:1px 11px;font-weight:700}
 .sm .ic{width:64px;height:64px;font-size:32px;margin-bottom:4px}.sm .tile b{font-size:16px}
@@ -288,14 +288,40 @@ const fill=(el,list)=>{el.innerHTML=list.map((x,i)=>x[4]?`<button class="tile" t
 for(const k in T)fill($(`[data-t=${k}]`),T[k].map(x=>k==='nv'?[...x.slice(0,5),'https://learn.nvidia.com/certificates?id='+x[5]]:[...x.slice(0,5),x[5]&&[[x[5],x[6]]]]));
 card.addEventListener('click',e=>{if(e.target===card||e.target.closest('.x'))card.close()});
 
+const fresh=new Set();
 const bar=$('#bar'),q=$('#q');let cat='全部';
 q.insertAdjacentHTML('beforebegin',['全部',...Object.keys(cats)].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}"><i class="ph-fill ph-${cats[c]?cats[c][0]:'squares-four'}" aria-hidden="true"></i>${c}</button>`).join(''));
 const draw=()=>{const k=q.value.trim().toLowerCase(),r=repos.filter(x=>(cat==='全部'||x[5]===cat)&&x.join(' ').toLowerCase().includes(k));
  $('#n').textContent=r.length?'':'找不到符合的作品，換個關鍵字或分類試試。';
- fill($('#repos'),r.map(x=>[x[1],cats[x[5]][1],x[2],live[x[0]]?'*可試用':'',[x[3]+(x[4]?`（${x[4].replace('-','/')}）`:'')],[...(live[x[0]]?[[live[x[0]],'打開來用']]:[]),...(x[0]?[['https://github.com/carolkao-fin/'+x[0],'看 GitHub']]:[])]]))};
+ fill($('#repos'),r.map(x=>[x[1],cats[x[5]][1],x[2],fresh.has(x[0])?'*新':live[x[0]]?'*可試用':'',[x[3]+(x[4]?`（${x[4].replace('-','/')}）`:'')],[...(live[x[0]]?[[live[x[0]],'打開來用']]:[]),...(x[0]?[['https://github.com/carolkao-fin/'+x[0],'看 GitHub']]:[])]]))};
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
  bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 q.addEventListener('input',draw);draw();
+
+// 開網頁時向 GitHub 查公開 repo，上面清單沒有的自動補在最前面。不想展示的 repo 名稱加進 hidden。
+const hidden=['carolkao-fin','carolkao-fin.github.io','interview'];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const addNew=list=>{
+ const known=new Set([...hidden,...repos.map(x=>x[0])].map(n=>n.toLowerCase()));
+ const add=list.filter(g=>!g.fork&&!known.has(g.name.toLowerCase())).sort((a,b)=>b.created_at.localeCompare(a.created_at));
+ if(!add.length)return;
+ cats['新作品']=['sparkle','gold'];
+ repos.unshift(...add.map(g=>{const n=esc(g.name);fresh.add(n);
+  if(/^https?:\/\//.test(g.homepage||''))live[n]=esc(g.homepage);
+  return [n,'sparkle',n,esc(g.description)||'說明整理中，可以先到 GitHub 看內容。',g.created_at.slice(0,7),'新作品']}));
+ q.insertAdjacentHTML('beforebegin','<button type="button" data-c="新作品" aria-pressed="false"><i class="ph-fill ph-sparkle" aria-hidden="true"></i>新作品</button>');
+ draw()};
+(async()=>{const key='gh-repos';let c;
+ try{c=JSON.parse(localStorage.getItem(key))}catch{}
+ try{
+  if(!c||Date.now()-c.t>36e5){ // 一小時內不重複查詢，避免超過 GitHub 的次數限制
+   const res=await fetch('https://api.github.com/users/carolkao-fin/repos?per_page=100&sort=created');
+   if(!res.ok)throw res.status;
+   c={t:Date.now(),d:(await res.json()).map(({name,description,homepage,created_at,fork})=>({name,description,homepage,created_at,fork}))};
+   try{localStorage.setItem(key,JSON.stringify(c))}catch{}
+  }
+ }catch{} // 查不到就用現有清單（或上次查到的結果）
+ if(c?.d)addNew(c.d)})();
 
 // 島上的小人走到滑鼠指到的地標
 const me=$('#me'),walk=a=>me.style.transform=`translate(${a.dataset.x}px,${a.dataset.y}px)`;
