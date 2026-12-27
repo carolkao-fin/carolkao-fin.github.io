@@ -92,7 +92,6 @@ dialog .o{margin:4px 0 0}
 .covers{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-block:18px 0}
 .covers a{flex:0 0 min(290px,78vw);scroll-snap-align:start;color:var(--ink);text-decoration:none;font-weight:500;line-height:1.5}
 .covers img{width:100%;aspect-ratio:7/4;object-fit:cover;border-radius:16px;margin-bottom:9px}.covers a:hover{color:var(--accent)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.tags li{background:var(--bg);border-radius:18px;padding:4px 15px}
 footer{background:var(--sea);color:light-dark(#062a35,#eefaf8);padding:36px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px}
 footer a{color:inherit}footer span{margin-right:auto}
 
@@ -215,7 +214,7 @@ footer a{color:inherit}footer span{margin-right:auto}
 <h3>NVIDIA 證書</h3><div class="tiles sm" data-t="nv"></div>
 <h3>AI 工具</h3><div class="tiles" data-t="ai"></div>
 <p class="plan"><i class="ph-fill ph-flag" aria-hidden="true"></i><span><b>未來規劃</b>　了解如何自行透過 vibe coding 建立系統、開發 App，並熟悉程式撰寫的邏輯。</span></p>
-<h3>工具</h3><ul class="tags"><li>Python</li><li>SAS</li><li>Stata</li><li>TEJ</li><li>TSP 5.1</li><li>EViews</li><li>MATLAB</li><li>Frontier 4.1</li><li>Excel</li><li>Word</li><li>Canva</li><li>GitMind</li></ul>
+<h3>工具</h3><div class="tiles sm" data-t="tool"></div>
 </section>
 <noscript><section><p>這個網站需要 JavaScript 才能顯示經歷圖示，作品也可以直接看 <a href="https://github.com/carolkao-fin?tab=repositories">GitHub</a>。</p></section></noscript>
 </main>
@@ -254,6 +253,7 @@ cer:[['vault','blue','信託業業務人員'],['umbrella','blue','人身保險�
 ai:[['chat-circle-dots','red','Claude','規劃與應用',['熟悉各項操作與應用，包含 Skill、Project、MCP、Artifact、排程','於開發前先與 Claude 討論相關盲點並規劃','了解各個模型的使用情境，讓使用的 token 最小化']],
 ['terminal-window','blue','Claude Code','開發工具',['透過自然語言開發多項工具，包含語音轉錄、資料比對與資料蒐集工具','利用 Skill 增加任務處理效率與正確性，優化自動化流程','對於機敏資料，採用離線 AI 處理']],
 ['bell-ringing','green','Claude Duet','定時巡查',['設定定時掃描任務更新資料至 Notion，增加資料蒐集效率','連接各項應用並啟用最小權限，保護個人資料','由 Duet 定期巡查信箱與行事曆，只在有待回覆信件或期限將至時通知，減少漏接']]],
+tool:[['github-logo','wood','GitHub'],['file-py','blue','Python'],['chart-scatter','blue','SAS'],['chart-bar','blue','Stata'],['chart-line','blue','EViews'],['trend-up','blue','TSP 5.1'],['chart-polar','blue','Frontier 4.1'],['function','blue','MATLAB'],['database','red','TEJ'],['microsoft-excel-logo','green','Excel'],['microsoft-word-logo','green','Word'],['palette','gold','Canva'],['tree-structure','gold','GitMind']],
 nv:[['magnifying-glass','green','RAG Agents','', ,'zX2wtvRESu6fU0rGyiw8mw'],['chat-circle-text','green','提示工程','', ,'SuDm7F8pRNm58sw1e1Dd2w'],['brain','green','LLM 應用開發','', ,'Qw5ODPlmR7yUkStCTOiK8Q'],['image','green','擴散模型','', ,'uig2zrewQauoZMJtDNyw1w'],['cpu','green','Jetson Nano','', ,'p_77kAjwQh645aLIPqJ7Ww']]};
 // 新增作品：在這裡加一行 [repo 名稱, 圖示, 短標題, 說明, 建立年月, 分類]
 const repos=[
