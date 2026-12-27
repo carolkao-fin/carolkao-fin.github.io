@@ -90,14 +90,14 @@ dialog::backdrop{background:#04202bb0}
 dialog .ic{margin:0 auto 14px}dialog h3{font-size:25px}dialog ul{text-align:left;margin:16px 0}dialog li{margin-bottom:8px}
 dialog .o{margin:4px 0 0}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--sandbg);color:inherit;font-size:20px;cursor:pointer;display:grid;place-items:center}
-.covers{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-block:18px 0}
-.covers a{flex:0 0 min(290px,78vw);scroll-snap-align:start;color:var(--ink);text-decoration:none;font-weight:500;line-height:1.5}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:26px 18px}
+.covers a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;line-height:1.5}
 .covers img{width:100%;aspect-ratio:7/4;object-fit:cover;border-radius:16px;margin-bottom:9px}.covers a:hover{color:var(--accent)}
 footer{background:var(--sea);color:light-dark(#062a35,#eefaf8);padding:36px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px}
 footer a{color:inherit}footer span{margin-right:auto}
 
 @media(max-width:940px){header{grid-template-columns:minmax(0,1fr);padding-top:30px}header .t p{max-width:36em}}
-@media(max-width:640px){.about{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.say{justify-content:center}.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 8px}.ic{width:74px;height:74px;font-size:37px}.tile b{font-size:16px}
+@media(max-width:640px){.about{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.say{justify-content:center}.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 8px}.covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.ic{width:74px;height:74px;font-size:37px}.tile b{font-size:16px}
 #map{width:calc(100% + 24px);margin-inline:-12px}#map a{font-size:14px;padding:3px 9px;border-radius:11px}#map small{display:none}#map a::before{inset:-34px -6px -8px}
 .head{gap:14px}.head svg{width:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#me{transition:none}.bob{animation:none}}
@@ -195,9 +195,16 @@ footer a{color:inherit}footer span{margin-right:auto}
 <section id="social" class="sand">
 <div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-market"/></svg><h2>社創與活動</h2></div>
 <div class="tiles" data-t="soc"></div>
-<h3>IT 幫幫忙專文</h3><p class="by">文章由平台與合作夥伴撰寫，點圖示直接閱讀。</p><div class="tiles" data-t="art"></div>
-<h3>封面設計</h3>
-<div class="covers" tabindex="0" role="group" aria-label="封面設計，可左右捲動">
+<h3>封面設計</h3><p class="by">「IT 幫幫忙」專欄，文章由平台與合作夥伴撰寫。點圖片閱讀文章。</p>
+<div class="covers">
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/4533"><img src="article-4533.jpg" alt="" loading="lazy">社會創新應用的資安注意事項之二：資料安全與駭客事件處理思維</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/4496"><img src="article-4496.jpg" alt="" loading="lazy">AI 10 個不錯的運用方法</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/4427"><img src="article-4427.jpg" alt="" loading="lazy">社會創新應用的資安注意事項之一：解決方案架構</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/4344"><img src="article-4344.jpg" alt="" loading="lazy">AI 數位員工：小型社會創新組織的新夥伴</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/4247"><img src="article-4247.jpg" alt="" loading="lazy">AI 應用的資安防禦之三：AI 開發安全與應變</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/4184"><img src="article-4184.jpg" alt="" loading="lazy">AI × IoT：小型社會創新組織也能開始的智慧服務</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/4076"><img src="article-4076.jpg" alt="" loading="lazy">AI 應用的資安防禦之二：AI 資安配套方案</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/4027"><img src="article-4027.jpg" alt="" loading="lazy">AI 客服應用：企業服務模式的轉變</a>
 <a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3680"><img src="article-cover-1.jpg" alt="" loading="lazy">善用 AI，打造更具影響力的社會創新專案</a>
 <a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3614"><img src="article-cover-2.jpg" alt="" loading="lazy">實踐資安零信任的工具箱</a>
 <a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3531"><img src="article-cover-3.jpg" alt="" loading="lazy">從理念到變革：AI 如何驅動社會進步</a>
@@ -247,15 +254,6 @@ soc:[['pencil-line','red','社創平台小編','台經院',['台灣經濟研究�
 ['users-three','green','社企研討會','2024',['2024 台灣社會企業學術研討會工作人員','依評審意見調整計分表，負責報到與引導']],
 ['timer','green','社創年會','2024',['2024 SEIE TALK 社創年會工作人員','場內計時、提醒講者，擔任頒獎人員']],
 ['microphone-stage','blue','系上活動','輔仁大學',['輔大金融與國際企業學系活動與試務工作人員','籌劃碩士班迎新、支援面試試務','擔任專題活動司儀與現場協調']]],
-// 專文：[圖示, 顏色, 短標題, 小字, 文章編號, 完整標題]
-art:[['shield-warning','blue','資料安全與駭客事件','社創資安之二',4533,'社會創新應用的資安注意事項之二：資料安全與駭客事件處理思維'],
-['list-numbers','red','AI 10 個用法','AI 應用',4496,'AI 10 個不錯的運用方法'],
-['blueprint','blue','資安解決方案','社創資安之一',4427,'社會創新應用的資安注意事項之一：解決方案架構'],
-['robot','red','AI 數位員工','AI 應用',4344,'AI數位員工：小型社會創新組織的新夥伴'],
-['bug-beetle','blue','AI 開發安全與應變','AI 資安之三',4247,'AI 應用的資安防禦之三：AI開發安全與應變'],
-['wifi-high','red','AI × IoT 服務','AI 應用',4184,'AI × IoT：小型社會創新組織也能開始的智慧服務'],
-['shield-check','blue','AI 資安配套','AI 資安之二',4076,'AI 應用的資安防禦之二：AI資安配套方案'],
-['headset','red','AI 客服應用','AI 應用',4027,'AI客服應用：企業服務模式的轉變']],
 tea:[['function','blue','計量經濟學','輔導老師',['天主教輔仁大學計量輔導老師','輔導碩士班學生理解假設檢定與模型推導','帶同學實作 TSP 5.1，解釋每一步的邏輯']],
 ['handshake','red','企業倫理','助教',['企業倫理課程教學助理','記錄講師內容並撰寫新聞稿','維護課程系統與公告，支援活動流程'],'https://www.facebook.com/share/p/19HFVRxhh9/','看新聞稿'],
 ['clipboard-text','green','整合管理','助教',['整合管理課程與其他科目教學助理','製作桌牌、成績表與計分表','擔任秘書，協調工讀生，也是同學與老師之間的窗口']],
@@ -300,9 +298,9 @@ const card=$('#card');
 const open=x=>{const li=x[4];
  $('#cb').innerHTML=`${I(x[0],x[1])}<h3 id="ct">${x[2]}</h3>${li.length>1?`<ul class="dots">${li.map(t=>`<li>${t}</li>`).join('')}</ul>`:`<p style="margin-top:10px">${li[0]}</p>`}<div class="say" style="justify-content:center">${(x[5]||[]).map(([u,t])=>`<a href="${u}" style="background:var(--btn);color:#fff">${t}</a>`).join('')}</div>`;
  card.showModal()};
-const fill=(el,list)=>{el.innerHTML=list.map((x,i)=>x[4]?`<button class="tile" type="button" data-i="${i}">${face(x)}</button>`:x[5]?`<a class="tile" href="${x[5]}"${x[6]?` title="${x[6]}"`:''}>${face(x)}</a>`:`<div class="tile">${face(x)}</div>`).join('');
+const fill=(el,list)=>{el.innerHTML=list.map((x,i)=>x[4]?`<button class="tile" type="button" data-i="${i}">${face(x)}</button>`:x[5]?`<a class="tile" href="${x[5]}">${face(x)}</a>`:`<div class="tile">${face(x)}</div>`).join('');
  el.onclick=e=>{const b=e.target.closest('button.tile');if(b)open(list[b.dataset.i])}};
-for(const k in T)fill($(`[data-t=${k}]`),T[k].map(x=>k==='nv'?[...x.slice(0,5),'https://learn.nvidia.com/certificates?id='+x[5]]:k==='art'?[...x.slice(0,4),null,'https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/'+x[4],x[5]]:[...x.slice(0,5),x[5]&&[[x[5],x[6]]]]));
+for(const k in T)fill($(`[data-t=${k}]`),T[k].map(x=>k==='nv'?[...x.slice(0,5),'https://learn.nvidia.com/certificates?id='+x[5]]:[...x.slice(0,5),x[5]&&[[x[5],x[6]]]]));
 card.addEventListener('click',e=>{if(e.target===card||e.target.closest('.x'))card.close()});
 
 const fresh=new Set();
