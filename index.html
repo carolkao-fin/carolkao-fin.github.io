@@ -1,1257 +1,309 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Carol Kao – Portfolio</title>
-  <style>
-    :root {
-      --bg: #f4f6fb;
-      --card-bg: #ffffff;
-      --primary: #1f2937;
-      --accent: #2563eb;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e2e8f0;
-      --shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
-      --radius-lg: 18px;
-      --radius-sm: 10px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "微軟正黑體", sans-serif;
-      background: radial-gradient(circle at top left, #e5edff 0, #f4f6fb 40%, #ffffff 100%);
-      color: var(--text);
-      line-height: 1.9;
-      font-size: 19px;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .site-shell {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px 40px;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      background: linear-gradient(
-        to bottom,
-        rgba(244, 246, 251, 0.96),
-        rgba(244, 246, 251, 0.9),
-        transparent
-      );
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-    }
-
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      color: var(--primary);
-      letter-spacing: 0.04em;
-      font-size: 19px;
-    }
-
-    .brand-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #1d4ed8, #38bdf8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 18px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.45);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      font-size: 17px;
-    }
-    .nav-links a {
-      padding: 6px 12px;
-      border-radius: 999px;
-      color: var(--muted);
-      font-weight: 500;
-      text-decoration: none;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
-    }
-    .nav-links a:hover {
-      background: rgba(226, 232, 240, 0.9);
-      color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    main {
-      padding-top: 28px;
-    }
-
-    .section {
-      margin-top: 42px;
-    }
-
-    .section-header {
-      margin-bottom: 18px;
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .section-title {
-      font-size: 28px;
-      color: var(--primary);
-      border-bottom: 2px solid rgba(148, 163, 184, 0.6);
-      padding-bottom: 4px;
-      display: inline-block;
-    }
-
-    .section-subtitle {
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.9fr);
-      gap: 30px;
-      margin-top: 20px;
-      align-items: stretch;
-    }
-
-    .hero-card {
-      background: var(--card-bg);
-      border-radius: 26px;
-      padding: 26px 26px 22px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .hero-header-row {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      margin-bottom: 12px;
-    }
-
-    .hero-photo {
-      width: 150px;
-      height: 150px;
-      border-radius: 999px;
-      object-fit: cover;
-      border: 3px solid #ffffff;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
-      flex-shrink: 0;
-    }
-
-    .hero-title {
-      font-size: 32px;
-      margin: 0;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hero-tagline {
-      font-size: 17px;
-      color: var(--muted);
-      margin: 6px 0 0;
-    }
-
-    .hero-pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .pill {
-      font-size: 14px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      background: #eef2ff;
-      color: #1e3a8a;
-      white-space: nowrap;
-    }
-
-    .pill.accent {
-      border-color: rgba(37, 99, 235, 0.7);
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .hero-body {
-      font-size: 17px;
-      color: #374151;
-    }
-
-    .hero-body p {
-      margin: 0 0 10px;
-    }
-    .hero-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    .hero-meta {
-      font-size: 15px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-right: 12px;
-    }
-    .hero-meta-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #16a34a;
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);
-    }
-
-    .hero-right {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .stat-card {
-      background: #0f172a;
-      border-radius: 24px;
-      padding: 20px 18px 16px;
-      color: #e5e7eb;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      text-align: center;
-      font-size: 15px;
-    }
-
-    .stat-card-title {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #9ca3af;
-      margin-bottom: 6px;
-    }
-
-    .stat-card img {
-      max-width: 100%;
-      border-radius: 12px;
-      margin: 4px 0;
-    }
-
-    .stat-card-footer {
-      font-size: 13px;
-      color: #9ca3af;
-    }
-
-    .stat-badge-row {
-      margin-top: 8px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .stat-badge-row img {
-      width: 170px;
-    }
-
-    .contact-card {
-      background: var(--card-bg);
-      border-radius: 18px;
-      padding: 14px 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .contact-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 15px;
-    }
-
-    .contact-chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px dashed rgba(148, 163, 184, 0.9);
-      background: #f3f4f6;
-      color: #374151;
-      white-space: nowrap;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 19px;
-      color: var(--primary);
-    }
-
-    .card small {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .tag {
-      font-size: 14px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #e5edff;
-      color: #1d4ed8;
-      white-space: nowrap;
-    }
-
-    .cert-list {
-      list-style: none;
-      padding-left: 0;
-      margin: 10px 0 0;
-      max-height: 260px;
-      overflow-y: auto;
-      font-size: 15px;
-    }
-    .cert-list li {
-      margin-bottom: 5px;
-      padding-left: 18px;
-      position: relative;
-    }
-    .cert-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: #6b7280;
-    }
-
-    /* Portfolio */
-    .project-meta {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .project-desc {
-      font-size: 15px;
-      color: #374151;
-      margin: 8px 0 10px;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      text-decoration: none;
-      background: #1d4ed8;
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
-    }
-
-    /* Article cover unified template (方案 C) */
-    .article-list {
-      margin-top: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .article-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .article-cover {
-      width: 200px;
-      height: 125px;
-      border-radius: 16px;
-      object-fit: cover;
-      background: linear-gradient(135deg, #e5edff, #dbeafe);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
-      flex-shrink: 0;
-      border: 1px solid rgba(148, 163, 184, 0.6);
-    }
-
-    .article-text-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    .article-text-link {
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    /* Experience */
-    .exp-section {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .exp-section-header {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .exp-section-title {
-      font-weight: 600;
-      color: var(--primary);
-      font-size: 17px;
-    }
-
-    .exp-section-desc {
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    .exp-list {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
-    }
-
-    .exp-card {
-      background: var(--card-bg);
-      border-radius: var(--radius-sm);
-      padding: 16px 18px;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
-    }
-
-    .exp-card-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 4px;
-      align-items: baseline;
-      margin-bottom: 6px;
-    }
-
-    .exp-role {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    .exp-org {
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    .exp-title {
-      margin: 4px 0 8px;
-      font-size: 16px;
-      color: #374151;
-      font-weight: 500;
-    }
-
-    .exp-card ul {
-      margin: 0;
-      padding-left: 22px;
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    .exp-card li {
-      margin-bottom: 4px;
-    }
-
-    .exp-link {
-      margin-top: 4px;
-      font-size: 14px;
-    }
-
-    footer {
-      margin-top: 40px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(226, 232, 240, 0.9);
-      font-size: 14px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    @media (min-width: 1024px) {
-      .exp-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 840px) {
-      .hero {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .grid-2 {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .nav-links {
-        width: 100%;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .site-shell {
-        padding: 0 14px 30px;
-      }
-      .hero-card,
-      .stat-card {
-        border-radius: 20px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carol 的島</title>
+<meta name="claude:search" content="高佳煒 Carol Kao 的個人網站，把學歷、研究、GitHub 作品、社創工作、教學與證照畫成一座可以點選的小島。點島上的地標會前往對應段落，作品可依類別篩選或搜尋。各項經歷以圖示呈現，點圖示可看詳細說明。插畫風格的履歷、作品集、portfolio 網站。">
+<meta name="description" content="高佳煒 Carol Kao：財金、資料分析與 AI 工具整合。學歷、研究、GitHub 作品與工作經歷。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#35b8c4,#0b2f45);--sea2:light-dark(#62d0d3,#11445c);--foam:light-dark(#e4fbf6,#2b6f82);
+--sand:light-dark(#ffe1a1,#8f7f68);--sand2:light-dark(#eebc6c,#65594d);
+--grass:light-dark(#7cc862,#2f6650);--grass2:light-dark(#4b9c55,#1d4840);--hill:light-dark(#93d870,#3a7859);
+--leaf:light-dark(#2f8a53,#1b5444);--leaf2:light-dark(#49ab63,#2a6d53);--trunk:light-dark(#9b6238,#4f3a33);
+--wall:light-dark(#fffaf0,#b9c3cc);--wall2:light-dark(#e6d9c6,#8492a0);--roof:light-dark(#f2583e,#b8473d);--roof2:light-dark(#c93f2b,#833331);
+--blue:light-dark(#1f6f9c,#2b5a7c);--win:light-dark(#8fd6e4,#ffd977);--wood:light-dark(#c78a52,#7a5a45);--wood2:light-dark(#99653a,#543e34);--beam:light-dark(transparent,#ffe69a);
+--bg:light-dark(#ffffff,#0a2333);--ink:light-dark(#0c3441,#e9f6f4);--soft:light-dark(#41626c,#abc7cd);--line:light-dark(#cfe3e4,#24485a);
+--sandbg:light-dark(#ffedc4,#17323f);--deep:light-dark(#0d5266,#061a28);--accent:light-dark(#c93f2b,#ff8a70);--btn:#c93f2b;
+--round:"Huninn","PingFang TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--round);font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:21px;line-height:1.4}
+p{margin:0 0 14px;max-width:40em}ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+nav{position:sticky;top:0;z-index:9;background:var(--bg);display:flex;align-items:center;gap:18px;padding:0 max(4vw,16px)}
+nav b{font:400 20px var(--round);flex:none}
+nav div{display:flex;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav div a{flex:none;padding:0 11px;line-height:52px;color:var(--ink);text-decoration:none;font-size:15px}
+nav div a:hover,nav a.on{color:var(--accent)}
+
+header{background:var(--sea);overflow:hidden;padding:0 max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);align-items:center;gap:8px}
+header h1{font-size:clamp(38px,4.6vw,60px);line-height:1.08}
+header .t{color:light-dark(#062a35,#eefaf8);position:relative;z-index:1}
+header .t p{margin-top:16px;font-size:17px}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.go a{background:var(--btn);color:#fff;text-decoration:none;padding:9px 20px;min-height:44px;border-radius:22px;font-weight:500}
+.go a+a{background:light-dark(#062a35,#eefaf8);color:light-dark(#fff,#062a35)}
+#map{position:relative;max-width:940px;width:100%;margin:0 auto}
+#map svg{display:block;width:100%;overflow:visible}
+#map a{position:absolute;transform:translate(-50%,0);background:var(--bg);color:var(--ink);text-decoration:none;font:400 16px/1.25 var(--round);padding:6px 13px;border-radius:16px;text-align:center;white-space:nowrap;box-shadow:0 3px 0 #06303d40}
+#map a::before{content:"";position:absolute;inset:-70px -14px -6px}
+#map small{display:block;font:13px/1.3 "Noto Sans TC",sans-serif;color:var(--soft)}
+#map a:hover,#map a:focus-visible{background:var(--btn);color:#fff}#map a:hover small,#map a:focus-visible small{color:#fff}
+#me{transition:transform .9s ease-in-out}
+.bob{animation:bob 4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(7px)}}
+
+section{padding:clamp(48px,6vw,84px) max(5vw,16px)}
+section>*{max-width:1180px;margin-inline:auto}
+.sand{background:var(--sandbg)}
+.deep{background:var(--deep);color:#eefaf8;--soft:#b5d5da;--line:#ffffff30;--accent:#ffb39f;--ink:#eefaf8}
+.head{display:flex;align-items:flex-end;gap:20px;margin-bottom:34px}
+.head svg{width:clamp(84px,11vw,132px);flex:none;overflow:visible}
+.head p{margin:8px 0 0;color:var(--soft)}
+.about{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px 48px;align-items:center}
+.about>img{width:200px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--bg)}
+.about p{font-size:19px}
+.say{display:flex;flex-wrap:wrap;gap:10px}
+.say a{display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 18px;border-radius:24px;background:var(--bg);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.say a:hover{background:var(--btn);color:#fff}.say i{font-size:22px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:30px 16px}
+.tiles+h3,.covers+h3,.tags+h3{margin-top:46px}h3+.tiles,h3+.tags{margin-top:20px}
+.tile{font:inherit;line-height:1.4;color:inherit;background:none;border:0;padding:0;text-decoration:none;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+button.tile{cursor:pointer}
+.ic{display:grid;place-items:center;width:92px;height:92px;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;color:#fff;font-size:46px;margin-bottom:8px;transition:transform .2s;box-shadow:inset -7px -7px 0 #00000022}
+.tile:nth-child(even) .ic{border-radius:54% 46% 48% 52%/46% 54% 46% 54%}
+button.tile:hover .ic,a.tile:hover .ic{transform:translateY(-5px)}
+.red{background:#dd4a33}.blue{background:#1f6f9c}.green{background:#2f8a53}.gold{background:#ffc83d;color:#4a3000}.wood{background:#99653a}
+.tile b{font:400 18px/1.35 var(--round)}
+.tile small{font-size:14px;color:var(--soft)}
+.tile small.win{background:#ffc83d;color:#3b2700;border-radius:12px;padding:1px 11px;font-weight:700}
+.sm .ic{width:64px;height:64px;font-size:32px;margin-bottom:4px}.sm .tile b{font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.bar button,.bar input{font:inherit;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 16px}
+.bar button{cursor:pointer;display:flex;align-items:center;gap:7px}.bar button i{font-size:21px}.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar input{flex:1 1 180px}
+dialog{width:min(480px,calc(100vw - 32px));border:0;border-radius:26px;padding:30px;background:var(--bg);color:var(--ink);text-align:center}
+dialog::backdrop{background:#04202bb0}
+dialog .ic{margin:0 auto 14px}dialog h3{font-size:25px}dialog ul{text-align:left;margin:16px 0}dialog li{margin-bottom:8px}
+dialog .o{margin:4px 0 0}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--sandbg);color:inherit;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.covers{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-block:18px 0}
+.covers a{flex:0 0 min(290px,78vw);scroll-snap-align:start;color:var(--ink);text-decoration:none;font-weight:500;line-height:1.5}
+.covers img{width:100%;aspect-ratio:7/4;object-fit:cover;border-radius:16px;margin-bottom:9px}.covers a:hover{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.tags li{background:var(--bg);border-radius:18px;padding:4px 15px}
+footer{background:var(--sea);color:light-dark(#062a35,#eefaf8);padding:36px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px}
+footer a{color:inherit}footer span{margin-right:auto}
+
+@media(max-width:940px){header{grid-template-columns:minmax(0,1fr);padding-top:30px}header .t p{max-width:36em}}
+@media(max-width:640px){.about{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.say{justify-content:center}.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 8px}.ic{width:74px;height:74px;font-size:37px}.tile b{font-size:16px}
+#map{width:calc(100% + 24px);margin-inline:-12px}#map a{font-size:14px;padding:3px 9px;border-radius:11px}#map small{display:none}#map a::before{inset:-34px -6px -8px}
+.head{gap:14px}.head svg{width:76px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#me{transition:none}.bob{animation:none}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-inner">
-      <div class="brand">
-        <div class="brand-avatar">C</div>
-        <span>Carol Kao</span>
-      </div>
-      <nav class="nav-links">
-        <a href="#about">關於我</a>
-        <a href="#skills">專長與證照</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#experience">實務與活動</a>
-      </nav>
-    </div>
-  </header>
 
-  <div class="site-shell">
-    <main>
-      <!-- ABOUT -->
-      <section id="about" class="section">
-        <div class="hero">
-          <article class="hero-card">
-            <header>
-              <div class="hero-header-row">
-                <img src="profile.jpg" alt="Photo of Carol Kao" class="hero-photo">
-                <div>
-                  <h1 class="hero-title">👋 Hi, I’m Carol</h1>
-                  <p class="hero-tagline">
-                    財金 × 資料分析 × AI 工具整合｜研究助理 / 教學與培訓方向
-                  </p>
-                  <div class="hero-pill-row">
-                    <span class="pill accent">金融與國際企業碩士（輔仁大學）</span>
-                    <span class="pill">經濟學學士（嘉義大學）</span>
-                    <span class="pill">Python / SAS / Stata / TSP 5.1</span>
-                    <span class="pill">經濟部 AI 新秀培訓</span>
-                  </div>
-                </div>
-              </div>
-            </header>
-            <div class="hero-body">
-              <p>
-                我是高佳煒，大學就讀於嘉義大學經濟系，碩士畢業於輔仁大學金融與國際企業學系。具財金與資料分析背景，熟悉 Python、AI 工具與研究方法。
-              </p>
-              <p>
-                曾參與塭仔圳輔大醫院財務分析計畫、金融機器學習營、TEJ 交易策略競賽、期貨選擇權期刊投稿與金融科技競賽，目前正參與經濟部 AI 新秀培訓專班，強化 AI 與研究整合應用。
-              </p>
-              <p>
-                於台經院社創平台負責資料比對自動化與內容經營，並協助學生進行計量經濟學學習輔導，培養清晰表達與教學能力。期望結合財金理論、AI 技術與研究精神，投入研究助理或教育訓練相關工作，持續推動學術與 AI 的連結。
-              </p>
-            </div>
-            <div class="hero-meta">
-              <span><span class="hero-meta-dot"></span> 開放研究助理 / 分析與教學相關職缺</span>
-            </div>
-          </article>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="bm" gradientUnits="userSpaceOnUse" cx="106" cy="38" r="185"><stop stop-color="var(--beam)" stop-opacity=".75"/><stop offset="1" stop-color="var(--beam)" stop-opacity="0"/></radialGradient>
+<symbol id="palm" viewBox="0 0 100 120" overflow="visible"><ellipse cx="60" cy="114" rx="30" ry="6" fill="#0a303c" opacity=".18"/><path d="M46 114C44 84 48 62 56 44l7 3C56 66 54 88 57 114Z" fill="var(--trunk)"/><path d="M59 46C40 26 18 30 6 50 24 42 42 42 59 46ZM59 46C54 20 34 8 16 14 36 20 50 30 59 46Z" fill="var(--leaf)"/><path d="M59 46C62 18 80 6 98 14 80 20 68 32 59 46ZM59 46C78 32 96 40 102 60 88 48 74 46 59 46ZM59 46C46 54 38 66 40 80 48 66 54 56 59 46Z" fill="var(--leaf2)"/><circle cx="57" cy="50" r="5" fill="var(--wood2)"/><circle cx="65" cy="51" r="5" fill="var(--wood)"/></symbol>
+<symbol id="tree" viewBox="0 0 80 100" overflow="visible"><ellipse cx="46" cy="94" rx="27" ry="6" fill="#0a303c" opacity=".18"/><path d="M36 60h8v35h-8z" fill="var(--trunk)"/><circle cx="40" cy="42" r="30" fill="var(--leaf)"/><circle cx="33" cy="35" r="21" fill="var(--leaf2)"/></symbol>
 
-          <div class="hero-right">
-            <div class="stat-card">
-              <div class="stat-card-title">GitHub Activity</div>
-              <a href="https://github.com/carolkao-fin" target="_blank" rel="noopener noreferrer">
-                <img
-                  height="150"
-                  src="https://github-readme-stats.vercel.app/api?username=carolkao-fin&show_icons=true&count_private=true"
-                  alt="GitHub Stats for carolkao-fin"
-                />
-              </a>
-              <a href="https://github.com/anuraghazra/github-readme-stats" target="_blank" rel="noopener noreferrer">
-                <img
-                  height="150"
-                  src="https://github-readme-stats.vercel.app/api/top-langs/?username=carolkao-fin&layout=compact"
-                  alt="Top Languages for carolkao-fin"
-                />
-              </a>
-              <div class="stat-badge-row">
-                <img
-                  src="https://komarev.com/ghpvc/?username=carolkao-fin&color=0f172a"
-                  alt="Profile views counter"
-                />
-              </div>
-              <div class="stat-card-footer">
-                以 GitHub 紀錄程式練習、金融資料分析與 AI 專案。
-              </div>
-            </div>
+<symbol id="i-harbor" viewBox="0 0 200 200" overflow="visible"><path d="M66 60h42v122H66z" fill="var(--wood)"/><path d="M108 60h9v122h-9z" fill="var(--wood2)"/><path d="M66 78h42M66 98h42M66 118h42M66 138h42M66 158h42" stroke="var(--wood2)" stroke-width="3"/><path d="M60 88h9v34h-9zM60 146h9v44h-9zM112 146h9v44h-9z" fill="var(--wood2)"/><g class="bob"><path d="M126 150h70c-4 22-14 32-28 32h-18c-14 0-21-12-24-32Z" fill="var(--roof)"/><path d="M168 150h28c-4 22-14 32-28 32h-9c8-7 10-18 9-32Z" fill="var(--roof2)"/><path d="M155 70h5v80h-5z" fill="var(--wood2)"/><path d="M164 76c20 18 28 40 28 64h-28Z" fill="var(--wall)"/><path d="M151 86c-12 18-18 36-20 54h20Z" fill="var(--wall2)"/></g></symbol>
 
-            <div class="contact-card">
-              <div>
-                <strong>聯絡與連結</strong><br />
-                <span style="font-size:15px; color:var(--muted);">
-                  歡迎透過下列平台了解更多作品與經歷。
-                </span>
-              </div>
-              <div class="contact-chip-row">
-                <span class="contact-chip">
-                  🔗 GitHub：
-                  <a href="https://github.com/carolkao-fin" target="_blank" rel="noopener noreferrer">
-                    github.com/carolkao-fin
-                  </a>
-                </span>
-                <span class="contact-chip">
-                  🌐 社創平台文章：
-                  <a href="https://startup.sme.gov.tw/sitaiwan/" target="_blank" rel="noopener noreferrer">
-                    社創平台
-                  </a>
-                </span>
-                <span class="contact-chip">
-                  ✉ Email：
-                  <a href="mailto:carol.kao.fin@gmail.com">carol.kao.fin@gmail.com</a>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<symbol id="i-academy" viewBox="0 0 200 200" overflow="visible"><ellipse cx="108" cy="180" rx="92" ry="12" fill="#0a303c" opacity=".18"/><path d="M22 106h156v70H22z" fill="var(--wall)"/><path d="M140 106h38v70h-38z" fill="var(--wall2)"/><path d="M12 108 34 84h132l22 24Z" fill="var(--blue)"/><path d="M82 50h36v60H82z" fill="var(--wall)"/><path d="M104 50h14v60h-14z" fill="var(--wall2)"/><path d="M76 52 100 18l24 34Z" fill="var(--roof)"/><path d="M100 18l24 34h-18Z" fill="var(--roof2)"/><circle cx="98" cy="70" r="10" fill="var(--win)" stroke="var(--blue)" stroke-width="3"/><path d="M98 64v6l5 3" stroke="var(--blue)" stroke-width="2.5" fill="none"/><path d="M58 108 100 84l42 24Z" fill="var(--wall)" stroke="var(--blue)" stroke-width="4"/><path d="M68 112h9v64h-9zM123 112h9v64h-9z" fill="var(--wall2)"/><path d="M88 176v-36a12 12 0 0 1 24 0v36Z" fill="var(--wood2)"/><path d="M34 122h20v26H34zM146 122h20v26h-20z" fill="var(--win)"/><path d="M52 176h96v7H52z" fill="var(--wall2)"/></symbol>
 
-      <!-- SKILLS -->
-      <section id="skills" class="section">
-        <div class="section-header">
-          <h2 class="section-title">Skills & Certification</h2>
-          <span class="section-subtitle">專業工具與證照</span>
-        </div>
+<symbol id="i-lighthouse" viewBox="0 0 200 200" overflow="visible"><path d="M106 38-90-14V84ZM106 38 290 0v84Z" fill="url(#bm)"/><path d="M34 184c6-22 30-26 44-26 34-4 70-4 90 26Z" fill="var(--wall2)"/><path d="M74 172 84 58h40l12 114Z" fill="var(--wall)"/><path d="M110 58h14l12 114h-22Z" fill="var(--wall2)"/><path d="m82 82-3 30h50l-4-30ZM77 138l-3 28h61l-3-28Z" fill="var(--roof)"/><path d="M112 82h13l4 30h-15ZM115 138h17l3 28h-19Z" fill="var(--roof2)"/><path d="M76 52h56v8H76z" fill="var(--blue)"/><path d="M88 26h32v26H88z" fill="var(--win)"/><path d="M103 26h3v26h-3z" fill="var(--blue)"/><path d="M82 28c4-16 12-22 22-22s18 6 22 22Z" fill="var(--roof)"/><path d="M34 150h36v28H34z" fill="var(--wall)"/><path d="m28 152 24-20 24 20Z" fill="var(--blue)"/><path d="M45 160h13v18H45z" fill="var(--wood2)"/></symbol>
 
-        <div class="grid-2">
-          <article class="card">
-            <h3>Data Analysis & Tools</h3>
-            <small>金融資料與計量工具操作</small>
-            <div class="tag-list">
-              <span class="tag">Stata</span>
-              <span class="tag">SAS</span>
-              <span class="tag">Python</span>
-              <span class="tag">TEJ</span>
-              <span class="tag">MATLAB</span>
-              <span class="tag">Frontier 4.1</span>
-              <span class="tag">TSP 5.1</span>
-              <span class="tag">EViews</span>
-            </div>
+<symbol id="i-workshop" viewBox="0 0 200 200" overflow="visible"><ellipse cx="106" cy="180" rx="98" ry="12" fill="#0a303c" opacity=".18"/><path d="M128 46h18v50h-18z" fill="var(--wall2)"/><path d="M124 40h26v9h-26z" fill="var(--roof2)"/><path d="M18 100h122v78H18z" fill="var(--wall)"/><path d="M8 104 34 62h96l24 42Z" fill="var(--roof)"/><path d="M130 62l24 42h-34L104 62Z" fill="var(--roof2)"/><path d="M34 178v-46h50v46z" fill="var(--wood2)"/><path d="M38 136h42v42H38z" fill="var(--win)"/><path d="M36 150h46M36 164h46" stroke="var(--wood2)" stroke-width="3"/><path d="M96 126h32v24H96z" fill="var(--win)" stroke="var(--blue)" stroke-width="4"/><path d="M136 124h56v54h-56z" fill="var(--wall2)"/><path d="M130 128 150 102h32l16 26Z" fill="var(--blue)"/><path d="M152 140h22v18h-22z" fill="var(--win)"/><g transform="translate(66 86)"><circle r="17" fill="var(--wall)"/><circle r="12" fill="none" stroke="var(--blue)" stroke-width="7" stroke-dasharray="4.7 4.7"/><circle r="8" fill="none" stroke="var(--blue)" stroke-width="5"/></g></symbol>
 
-            <h3 style="margin-top:16px;">Document & Collaboration</h3>
-            <small>文件編輯與視覺化呈現</small>
-            <div class="tag-list">
-              <span class="tag">Excel</span>
-              <span class="tag">Word</span>
-              <span class="tag">Canva</span>
-              <span class="tag">GitMind</span>
-            </div>
-          </article>
+<symbol id="i-market" viewBox="0 0 200 200" overflow="visible"><ellipse cx="106" cy="180" rx="94" ry="11" fill="#0a303c" opacity=".18"/><path d="M26 84h8v94h-8zM164 84h8v94h-8z" fill="var(--wood2)"/><path d="M34 98h130v40H34z" fill="var(--wood2)" opacity=".55"/><path d="M20 134h160v44H20z" fill="var(--wood)"/><path d="M140 134h40v44h-40z" fill="var(--wood2)"/><path d="M28 52h144l18 44H10Z" fill="var(--wall)"/><path d="M28 52h29L46 96H10ZM86 52h28l4 44H82ZM143 52h29l18 44h-36Z" fill="var(--roof)"/><path d="M10 96h36a18 14 0 0 1-36 0ZM82 96h36a18 14 0 0 1-36 0ZM154 96h36a18 14 0 0 1-36 0Z" fill="var(--roof2)"/><path d="M46 96h36a18 14 0 0 1-36 0ZM118 96h36a18 14 0 0 1-36 0Z" fill="var(--wall2)"/><g fill="var(--sand)"><circle cx="46" cy="130" r="9"/><circle cx="62" cy="130" r="9"/><circle cx="54" cy="120" r="9"/></g><g fill="var(--leaf2)"><circle cx="92" cy="130" r="9"/><circle cx="108" cy="130" r="9"/></g><g fill="var(--roof)"><circle cx="138" cy="130" r="8"/><circle cx="152" cy="130" r="8"/><circle cx="145" cy="120" r="8"/></g></symbol>
 
-          <article class="card">
-            <h3>Certification</h3>
-            <small>金融專業證照與榮譽</small>
-            <ul class="cert-list">
-              <li>信託業業務人員</li>
-              <li>人身保險業務員</li>
-              <li>投信投顧相關法規</li>
-              <li>銀行內部控制與內部稽核</li>
-              <li>證券商業務員</li>
-              <li>理財規劃人員</li>
-              <li>衍伸性商品銷售人員</li>
-              <li>初階外匯人員</li>
-              <li>初階授信人員</li>
-              <li>金融市場常識與職業道德（有效日期：2030/03/31）</li>
-              <li>國際貿易大會考合格</li>
-              <li>多益成績 720 分（考試日期：2024/12/29）</li>
-              <li>獲選為 113 年度 BGS 終身榮譽會員（碩士）</li>
-              <li>獲選為 114 年度斐陶斐學會榮譽會員（碩士）</li>
-              <li>榮獲天主教輔仁大學碩士畢業生「品學兼優獎」</li>
-              <li>
-                NVIDIA 線上課程：Generative AI with Diffusion Models
-                （<a href="https://learn.nvidia.com/certificates?id=uig2zrewQauoZMJtDNyw1w#" target="_blank" rel="noopener noreferrer">查看證書</a>）
-              </li>
-              <li>
-                NVIDIA 線上課程：透過 Jetson Nano 開發人工智慧應用
-                （<a href="https://learn.nvidia.com/certificates?id=p_77kAjwQh645aLIPqJ7Ww" target="_blank" rel="noopener noreferrer">查看證書</a>）
-              </li>
-              <li>
-                NVIDIA 線上課程：快速開發基於大型語言模型(LLM)的應用程式
-                （<a href="https://learn.nvidia.com/certificates?id=Qw5ODPlmR7yUkStCTOiK8Q" target="_blank" rel="noopener noreferrer">查看證書</a>）
-              </li>
-              <li>
-                NVIDIA 線上課程：Building RAG Agents with LLMs
-                （<a href="https://learn.nvidia.com/certificates?id=zX2wtvRESu6fU0rGyiw8mw" target="_blank" rel="noopener noreferrer">查看證書</a>）
-              </li>
-              <li>
-                NVIDIA 線上課程：Building LLM Applications With Prompt Engineering
-                （<a href="https://learn.nvidia.com/certificates?id=SuDm7F8pRNm58sw1e1Dd2w" target="_blank" rel="noopener noreferrer">查看證書</a>）
-              </li>
-            </ul>
-          </article>
-        </div>
-      </section>
+<symbol id="i-tree" viewBox="0 0 200 200" overflow="visible"><ellipse cx="108" cy="182" rx="70" ry="11" fill="#0a303c" opacity=".18"/><path d="M84 184c8-30 8-60 4-100h28c-4 40-2 70 8 100Z" fill="var(--trunk)"/><circle cx="58" cy="66" r="42" fill="var(--leaf)"/><circle cx="142" cy="66" r="44" fill="var(--leaf)"/><circle cx="98" cy="42" r="46" fill="var(--leaf2)"/><path d="M44 126h112v9H44z" fill="var(--wood2)"/><path d="M58 80h84v46H58z" fill="var(--wood)"/><path d="M118 80h24v46h-24z" fill="var(--wood2)"/><path d="m48 84 52-34 52 34Z" fill="var(--roof)"/><path d="m100 50 52 34h-28Z" fill="var(--roof2)"/><path d="M66 90h36v24H66z" fill="var(--blue)" stroke="var(--wall)" stroke-width="3"/><path d="M72 98h18M72 105h12" stroke="var(--wall)" stroke-width="2.5"/><path d="M112 94h18v32h-18z" fill="var(--win)"/><path d="M136 135v48M152 135v48M136 147h16M136 159h16M136 171h16" stroke="var(--wood2)" stroke-width="4"/></symbol>
 
-      <!-- PORTFOLIO -->
-      <section id="portfolio" class="section">
-        <div class="section-header">
-          <h2 class="section-title">Portfolio</h2>
-          <span class="section-subtitle">作品與專案整理</span>
-        </div>
+<symbol id="i-cove" viewBox="0 0 200 200" overflow="visible"><ellipse cx="106" cy="178" rx="84" ry="13" fill="#0a303c" opacity=".18"/><path d="M36 116h128v60H36z" fill="var(--wood)"/><path d="M134 116h30v60h-30z" fill="var(--wood2)"/><path d="M36 100C36 60 56 46 78 46h64c20 0 26 24 22 54Z" fill="var(--wood2)"/><path d="M44 100c0-28 14-42 34-42h60c14 0 20 16 18 42Z" fill="var(--trunk)"/><g fill="#ffc83d"><circle cx="62" cy="106" r="13"/><circle cx="88" cy="100" r="15"/><circle cx="116" cy="103" r="14"/><circle cx="140" cy="107" r="12"/></g><path d="m88 74 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" fill="#fff0ab"/><path d="M30 114h140v11H30z" fill="var(--sand)"/><path d="M88 114h24v26H88z" fill="#ffc83d"/><circle cx="100" cy="126" r="4" fill="var(--trunk)"/><path d="M50 125h9v51h-9zM142 125h9v51h-9z" fill="var(--sand2)"/></symbol>
+</defs></svg>
 
-        <div class="grid-2">
-          <!-- AitralyzeX -->
-          <article class="card">
-            <h3>AitralyzeX｜AI 交易回測與策略解讀引擎</h3>
-            <div class="project-meta">Web App ・ Python ・ Streamlit ・ GitHub Pages</div>
-            <p class="project-desc">
-              AitralyzeX 是結合回測、策略設計與 AI 解讀的交易研究平台。
-              使用者可在網頁上選股、設定進出場規則，並由系統產出績效報表與自然語言說明，
-              協助理解每一個策略表現與風險特性。
-            </p>
-            <div class="tag-list">
-              <span class="tag">AI Trading</span>
-              <span class="tag">Backtesting</span>
-              <span class="tag">金融資料分析</span>
-              <span class="tag">Streamlit</span>
-              <span class="tag">GitHub Pages</span>
-            </div>
-            <a
-              class="btn-primary"
-              href="https://aitralyzex.github.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              查看 AitralyzeX Demo
-            </a>
-          </article>
+<nav aria-label="主選單"><b>Carol 的島</b><div>
+<a href="#about">關於我</a><a href="#education">學歷</a><a href="#research">研究</a><a href="#works">作品</a><a href="#social">社創</a><a href="#teaching">教學</a><a href="#certificates">證照</a></div></nav>
 
-          <!-- NBA Gradio -->
-          <article class="card">
-            <h3>NBA Stats Analyzer｜Gradio 互動分析介面</h3>
-            <div class="project-meta">Gradio ・ Python ・ Data Visualization</div>
-            <p class="project-desc">
-              透過 Gradio 打造的互動式介面，只要上傳 NBA 資料（CSV），
-              系統即可自動進行基本統計整理與圖表視覺化，協助快速理解球員或球隊表現。
-            </p>
-            <div class="tag-list">
-              <span class="tag">NBA Data</span>
-              <span class="tag">Gradio</span>
-              <span class="tag">Data Analysis</span>
-              <span class="tag">Visualization</span>
-            </div>
-            <a
-              class="btn-primary"
-              href="http://127.0.0.1:7860/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              開啟 NBA Gradio 介面
-            </a>
-            <p style="font-size:13px; color:var(--muted); margin-top:10px;">
-              ※ 目前為本機端開發網址，僅在個人電腦執行時可使用。
-            </p>
-          </article>
+<header id="top">
+<div class="t"><h1>高佳煒<br>Carol Kao</h1>
+<p>財金 × 資料分析 × AI。點島上的地方逛逛，再點圖示看說明。</p>
+<div class="go"><a href="#works">看作品</a><a href="#about">聯絡我</a></div></div>
 
-          <!-- Article covers (design only) -->
-          <article class="card">
-            <h3>社創平台專欄封面設計｜IT 幫幫忙</h3>
-            <div class="project-meta">封面設計 ・ 視覺排版 ・ 社會創新 / AI 主題</div>
-            <p class="project-desc">
-              參與社創平台「IT 幫幫忙」專欄之封面視覺設計，依照既有文章主題與平台風格，
-              規劃版面、配色與標題呈現，提升專欄在列表與社群曝光時的辨識度。
-              （文章內容由平台與合作夥伴撰寫，本人負責視覺設計部分。）
-            </p>
-            <div class="tag-list">
-              <span class="tag">封面設計</span>
-              <span class="tag">社會創新</span>
-              <span class="tag">AI 應用</span>
-              <span class="tag">資安</span>
-              <span class="tag">內容視覺化</span>
-            </div>
+<div id="map">
+<svg viewBox="0 0 1000 800" aria-hidden="true">
+<g fill="none" stroke="var(--sea2)" stroke-width="5" stroke-linecap="round"><path d="M20 180q18-14 36 0t36 0M40 660q18-14 36 0t36 0M880 700q18-14 36 0t36 0M180 90q18-14 36 0t36 0M930 130q18-14 36 0t36 0M250 760q18-14 36 0t36 0"/></g>
+<g id="isle"><path id="s" d="M95 430C65 290 200 240 300 180 400 120 480 55 630 72 770 85 880 140 920 265 970 390 935 520 830 580 745 640 690 690 560 700 430 712 370 655 280 632 175 605 115 550 95 430Z" fill="var(--sea2)" stroke="var(--sea2)" stroke-width="70" stroke-linejoin="round"/>
+<path d="M95 430C65 290 200 240 300 180 400 120 480 55 630 72 770 85 880 140 920 265 970 390 935 520 830 580 745 640 690 690 560 700 430 712 370 655 280 632 175 605 115 550 95 430Z" fill="var(--foam)" stroke="var(--foam)" stroke-width="18" transform="translate(0 14)"/>
+<path d="M95 430C65 290 200 240 300 180 400 120 480 55 630 72 770 85 880 140 920 265 970 390 935 520 830 580 745 640 690 690 560 700 430 712 370 655 280 632 175 605 115 550 95 430Z" fill="var(--sand2)" transform="translate(0 12)"/>
+<path d="M95 430C65 290 200 240 300 180 400 120 480 55 630 72 770 85 880 140 920 265 970 390 935 520 830 580 745 640 690 690 560 700 430 712 370 655 280 632 175 605 115 550 95 430Z" fill="var(--sand)"/></g>
+<path d="M160 410C140 310 250 265 335 215 430 160 500 108 625 122 755 132 840 185 865 280 890 370 830 430 760 470 690 530 640 590 550 598 450 606 400 580 320 562 230 540 175 500 160 410Z" fill="var(--grass2)" transform="translate(0 20)"/>
+<path d="M160 410C140 310 250 265 335 215 430 160 500 108 625 122 755 132 840 185 865 280 890 370 830 430 760 470 690 530 640 590 550 598 450 606 400 580 320 562 230 540 175 500 160 410Z" fill="var(--grass)"/>
+<path d="M385 322C410 210 480 158 560 156 650 154 700 220 735 318 640 350 480 352 385 322Z" fill="var(--grass2)"/>
+<path d="M385 322C410 210 480 158 560 156 610 155 625 220 640 336 540 346 450 342 385 322Z" fill="var(--hill)"/>
+<path d="M555 690C552 620 600 570 590 500 560 540 440 560 380 535 300 500 270 430 320 385 380 330 470 360 560 250M560 250C660 340 740 330 800 275M590 500C680 470 760 480 800 560" fill="none" stroke="var(--sand)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#tree" x="445" y="205" width="48" height="60"/><use href="#tree" x="655" y="225" width="54" height="68"/><use href="#palm" x="690" y="95" width="75" height="90"/><use href="#tree" x="205" y="330" width="60" height="75"/><use href="#tree" x="175" y="385" width="48" height="60"/>
+<use href="#i-academy" x="475" y="78" width="172" height="172"/>
+<use href="#i-lighthouse" x="735" y="62" width="200" height="200"/>
+<use href="#i-tree" x="235" y="195" width="185" height="185"/>
+<use href="#palm" x="105" y="425" width="90" height="108"/><use href="#tree" x="432" y="365" width="54" height="68"/><use href="#tree" x="738" y="345" width="64" height="80"/><use href="#tree" x="785" y="325" width="50" height="62"/>
+<use href="#i-workshop" x="500" y="290" width="215" height="215"/>
+<use href="#i-market" x="245" y="408" width="170" height="170"/>
+<use href="#palm" x="850" y="395" width="88" height="106"/>
+<use href="#i-cove" x="725" y="435" width="140" height="140"/>
+<use href="#palm" x="395" y="575" width="80" height="96"/><use href="#palm" x="655" y="545" width="72" height="86"/>
+<use href="#i-harbor" x="480" y="585" width="185" height="185"/>
+<g id="me" style="transform:translate(528px,668px)"><ellipse cx="0" cy="2" rx="15" ry="4" fill="#0a303c" opacity=".25"/><path d="M-7-14h6V1h-6zM1-14h6V1H1z" fill="var(--deep)"/><path d="M-12-13C-12-34-7-40 0-40S12-34 12-13Z" fill="#ffc83d"/><circle cy="-49" r="12" fill="#ffd9b8"/><path d="M-13-45C-15-64-6-66 0-66S15-64 13-45L9-43C11-52 7-56 0-56S-10-52-9-43Z" fill="#3a2520"/></g>
+</svg>
+<a href="#education" style="left:56%;top:31.6%" data-x="610" data-y="268">學院<small>學歷與榮譽</small></a>
+<a href="#research" style="left:84%;top:32.5%" data-x="775" data-y="282">燈塔<small>研究與競賽</small></a>
+<a href="#teaching" style="left:33%;top:45.6%" data-x="395" data-y="395">樹屋<small>教學助理</small></a>
+<a href="#works" style="left:61%;top:62.5%" data-x="512" data-y="515">工坊<small>GitHub 作品</small></a>
+<a href="#social" style="left:33%;top:71.4%" data-x="425" data-y="560">市集<small>社創與活動</small></a>
+<a href="#certificates" style="left:81%;top:72%" data-x="722" data-y="590">寶藏灣<small>證照與工具</small></a>
+<a href="#about" style="left:46%;top:89.5%" data-x="528" data-y="668">碼頭<small>關於我、聯絡</small></a>
+</div>
+</header>
 
-            <div class="article-list">
-              <div class="article-item">
-                <img src="article-cover-1.jpg" alt="善用 AI，打造更具影響力的社會創新專案 封面" class="article-cover">
-                <div>
-                  <div class="article-text-title">
-                    【IT幫幫忙專文】善用 AI，打造更具影響力的社會創新專案
-                  </div>
-                  <div class="article-text-link">
-                    <a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3680" target="_blank" rel="noopener noreferrer">
-                      前往社創平台閱讀 →
-                    </a>
-                  </div>
-                </div>
-              </div>
+<main>
+<section id="about" class="sand">
+<div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-harbor"/></svg><h2>關於我</h2></div>
+<div class="about"><img src="profile.jpg" alt="高佳煒的照片" width="200" height="200">
+<div><p>輔大金融碩士，喜歡把重複的工作透過 AI 寫成工具。<br>開放研究助理、分析與教學相關職缺。</p>
+<div class="say"><a href="mailto:carol.kao.fin@gmail.com"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i>carol.kao.fin@gmail.com</a><a href="https://github.com/carolkao-fin"><i class="ph-fill ph-github-logo" aria-hidden="true"></i>carolkao-fin</a></div></div></div>
+</section>
 
-              <div class="article-item">
-                <img src="article-cover-2.jpg" alt="實踐資安零信任的工具箱 封面" class="article-cover">
-                <div>
-                  <div class="article-text-title">
-                    【IT幫幫忙專文】實踐資安零信任的工具箱
-                  </div>
-                  <div class="article-text-link">
-                    <a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3614" target="_blank" rel="noopener noreferrer">
-                      前往社創平台閱讀 →
-                    </a>
-                  </div>
-                </div>
-              </div>
+<section id="education">
+<div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-academy"/></svg><h2>學歷</h2></div>
+<div class="tiles" data-t="edu"></div>
+</section>
 
-              <div class="article-item">
-                <img src="article-cover-3.jpg" alt="從理念到變革：AI 如何驅動社會進步 封面" class="article-cover">
-                <div>
-                  <div class="article-text-title">
-                    【IT幫幫忙專文】從理念到變革：AI 如何驅動社會進步
-                  </div>
-                  <div class="article-text-link">
-                    <a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3531" target="_blank" rel="noopener noreferrer">
-                      前往社創平台閱讀 →
-                    </a>
-                  </div>
-                </div>
-              </div>
+<section id="research" class="deep">
+<div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-lighthouse"/></svg><h2>研究與競賽</h2></div>
+<div class="tiles" data-t="res"></div>
+</section>
 
-              <div class="article-item">
-                <img src="article-cover-4.jpg" alt="ＡＩ應用規劃的資安議題 封面" class="article-cover">
-                <div>
-                  <div class="article-text-title">
-                    【IT幫幫忙專文】ＡＩ應用規劃的資安議題
-                  </div>
-                  <div class="article-text-link">
-                    <a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3455" target="_blank" rel="noopener noreferrer">
-                      前往社創平台閱讀 →
-                    </a>
-                  </div>
-                </div>
-              </div>
+<section id="works">
+<div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-workshop"/></svg><h2>GitHub 作品</h2></div>
+<div class="bar" id="bar"><input id="q" type="search" placeholder="搜尋作品" aria-label="搜尋作品"></div>
+<p id="n" aria-live="polite"></p><div class="tiles" id="repos"></div>
+</section>
 
-              <div class="article-item">
-                <img src="article-cover-5.jpg" alt="AI為何是社會創新的最佳夥伴 封面" class="article-cover">
-                <div>
-                  <div class="article-text-title">
-                    【IT幫幫忙專文】AI為何是社會創新的最佳夥伴
-                  </div>
-                  <div class="article-text-link">
-                    <a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3408" target="_blank" rel="noopener noreferrer">
-                      前往社創平台閱讀 →
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+<section id="social" class="sand">
+<div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-market"/></svg><h2>社創與活動</h2></div>
+<div class="tiles" data-t="soc"></div>
+<h3>封面設計</h3>
+<div class="covers" tabindex="0" role="group" aria-label="封面設計，可左右捲動">
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3680"><img src="article-cover-1.jpg" alt="" loading="lazy">善用 AI，打造更具影響力的社會創新專案</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3614"><img src="article-cover-2.jpg" alt="" loading="lazy">實踐資安零信任的工具箱</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3531"><img src="article-cover-3.jpg" alt="" loading="lazy">從理念到變革：AI 如何驅動社會進步</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3455"><img src="article-cover-4.jpg" alt="" loading="lazy">AI 應用規劃的資安議題</a>
+<a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3408"><img src="article-cover-5.jpg" alt="" loading="lazy">AI 為何是社會創新的最佳夥伴</a></div>
+</section>
 
-      <!-- EXPERIENCE -->
-      <section id="experience" class="section">
-        <div class="section-header">
-          <h2 class="section-title">Experience</h2>
-          <span class="section-subtitle">專題、實習、競賽與工作經歷</span>
-        </div>
+<section id="teaching">
+<div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-tree"/></svg><h2>教學</h2></div>
+<div class="tiles" data-t="tea"></div>
+</section>
 
-        <!-- Finance & Research -->
-        <div class="exp-section">
-          <div class="exp-section-header">
-            <div class="exp-section-title">Finance & Research</div>
-            <div class="exp-section-desc">
-              大學專題、投資案分析與金融實務專案。
-            </div>
-          </div>
-          <div class="exp-list">
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">大學畢業專題</div>
-                <div class="exp-org">嘉義大學經濟系</div>
-              </div>
-              <div class="exp-title">網路通訊產業之產業概況與財報分析</div>
-              <ul>
-                <li>透過閱讀財報並分析，了解企業財務上的優勢與劣勢。</li>
-                <li>了解各個比率在財務的相關性與影響。</li>
-                <li>將財務數據與現實狀況結合，做整體的分析。</li>
-              </ul>
-            </article>
+<section id="certificates" class="sand">
+<div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-cove"/></svg><h2>證照與工具</h2></div>
+<div class="tiles sm" data-t="cer"></div>
+<h3>NVIDIA 證書</h3><div class="tiles sm" data-t="nv"></div>
+<h3>工具</h3><ul class="tags"><li>Python</li><li>SAS</li><li>Stata</li><li>TEJ</li><li>TSP 5.1</li><li>EViews</li><li>MATLAB</li><li>Frontier 4.1</li><li>Excel</li><li>Word</li><li>Canva</li><li>GitMind</li></ul>
+</section>
+<noscript><section><p>這個網站需要 JavaScript 才能顯示經歷圖示，作品也可以直接看 <a href="https://github.com/carolkao-fin?tab=repositories">GitHub</a>。</p></section></noscript>
+</main>
 
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">塭仔圳輔大醫院投資案分析</div>
-                <div class="exp-org">投資案財務預測與評估</div>
-              </div>
-              <div class="exp-title">投資案的財務預測與投資評估</div>
-              <ul>
-                <li>透過閱讀醫院財報，了解醫療產業基本的財務結構。</li>
-                <li>學習如何建立模型，預測未來投資案的現金流量。</li>
-                <li>在訪談過程與執行團隊溝通，並做出合理性分析。</li>
-              </ul>
-            </article>
+<dialog id="card" aria-labelledby="ct"><button class="x" type="button" aria-label="關閉"><i class="ph-fill ph-x-circle" aria-hidden="true"></i></button><div id="cb"></div></dialog>
 
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">若水數位評價實習生</div>
-                <div class="exp-org">無形資產評價與併購案分析</div>
-              </div>
-              <div class="exp-title">無形資產的評價與併購案分析</div>
-              <ul>
-                <li>透過實務操作，了解如何評價企業價值與專利權價值。</li>
-                <li>利用案例分析探索綠能產業及其商業模式。</li>
-                <li>瞭解併購案並於總結報告提出相關建議。</li>
-                <li>透過分組合作，練習與同儕與上司溝通與表達。</li>
-              </ul>
-            </article>
-          </div>
-        </div>
+<footer><span>高佳煒 Carol Kao</span><a href="mailto:carol.kao.fin@gmail.com">carol.kao.fin@gmail.com</a><a href="https://github.com/carolkao-fin">GitHub</a><a href="#top">回到島上</a></footer>
 
-        <!-- Data & FinTech -->
-        <div class="exp-section">
-          <div class="exp-section-header">
-            <div class="exp-section-title">Data & FinTech</div>
-            <div class="exp-section-desc">
-              機器學習營、交易策略競賽與期貨期權相關研究。
-            </div>
-          </div>
-          <div class="exp-list">
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">金融機器學習實作營</div>
-                <div class="exp-org">借貸績效第二名</div>
-              </div>
-              <div class="exp-title">機器學習於借貸風險評估之應用</div>
-              <ul>
-                <li>透過實務操作（Python），了解機器學習的用意與內涵。</li>
-                <li>學習多種機器學習方法並應用於程式設計。</li>
-                <li>透過不斷調整參數，降低錯誤放貸率。</li>
-              </ul>
-            </article>
+<script>
+{
+const $=s=>document.querySelector(s);
+// 圖示名稱可在 phosphoricons.com 查。每格：[圖示, 顏色, 短標題, 小字, 說明(陣列), 連結, 連結文字]；小字前加 * 會變成獎項標籤
+const T={
+edu:[['graduation-cap','blue','輔仁大學','碩士',['金融與國際企業學系']],['book-open','green','嘉義大學','學士',['經濟學系']],
+['medal','gold','品學兼優獎','輔仁大學',['天主教輔仁大學碩士畢業生「品學兼優獎」']],['star','gold','斐陶斐學會','榮譽會員',['獲選為 114 年度斐陶斐學會榮譽會員（碩士）']],['crown','gold','BGS','終身榮譽會員',['獲選為 113 年度 BGS 終身榮譽會員（碩士）']]],
+res:[['certificate','red','證券業專利權','*佳作',['台灣證券業專利權對效率與市場力量影響之研析','2025 台灣效率與生產力學會研討會發表人，碩士論文組佳作','整理台灣證券業專利資料，建立實證樣本','用 TEJ、SAS、Stata、Frontier 4.1 清理資料與估計模型']],
+['bank','red','金融業專利權','*投稿入選',['金融業專利權之應用與效益分析','2024 NEW FUTURES 研討會共同作者，期貨與選擇權期刊投稿入選','整理專利權發展與金融業應用的文獻和數據','與教授討論研究架構，協助簡報與會務'],'http://ms.fib.fju.edu.tw/index.php?action=ix-detail&cid=18&id=288','系上的研討會資訊'],
+['robot','blue','借貸機器學習','*第二名',['金融機器學習實作營，借貸績效第二名','用 Python 比較多種機器學習方法，調整參數降低錯誤放貸率']],
+['chart-line-up','blue','交易策略','*競賽入選',['TEJ 交易策略競賽入選','從文獻找出可行策略，用 Python 實作並與組員整合成果']],
+['shield-check','blue','防治金融詐騙','提案競賽',['金融科技講座課程提案競賽','分析詐騙財損金額與件數，參考國外案例提出改善建議']],
+['hospital','green','醫院投資案','財務預測',['塭仔圳輔大醫院投資案分析','閱讀醫院財報、訪談執行團隊，建立模型預測現金流量']],
+['scales','green','企業評價','實習',['若水數位評價實習生','實作企業價值與專利權評價，研究綠能產業並提出併購建議']],
+['wifi-high','green','網通財報分析','畢業專題',['嘉義大學經濟系畢業專題','從財務比率看企業優劣勢，對照產業現況做整體分析']]],
+soc:[['pencil-line','red','社創平台小編','台經院',['台灣經濟研究院','搜尋永續與創業文章，上架到社創平台','協助建立文章比對流程，規劃後續發展方向','經營「IT 幫幫忙」LINE@，規劃文章排程'],'https://startup.sme.gov.tw/sitaiwan/','前往社創平台'],
+['hand-heart','red','挺好 Campus','*行銷獎第一名',['2023 挺好 Campus 社群商務競賽','公益行銷獎第一名、公益募款獎佳作','上街宣傳募款，與公益機構往來聯繫','經營「心，與你童在」社群，撰寫文案並用 Canva 設計圖像'],'https://reurl.cc/OMagLy','看 Facebook 平台'],
+['plant','green','明緯永續創新','2025',['2025 明緯永續創新實踐家工作人員','製作評分表、排除麥克風問題、整理決選結果']],
+['lightbulb','green','TiC100','2024',['2024 TiC100 社會創新實踐家工作人員','製作 Excel 計分表，參與決選並整理資訊給評審']],
+['users-three','green','社企研討會','2024',['2024 台灣社會企業學術研討會工作人員','依評審意見調整計分表，負責報到與引導']],
+['timer','green','社創年會','2024',['2024 SEIE TALK 社創年會工作人員','場內計時、提醒講者，擔任頒獎人員']],
+['microphone-stage','blue','系上活動','輔仁大學',['輔大金融與國際企業學系活動與試務工作人員','籌劃碩士班迎新、支援面試試務','擔任專題活動司儀與現場協調']]],
+tea:[['function','blue','計量經濟學','輔導老師',['天主教輔仁大學計量輔導老師','輔導碩士班學生理解假設檢定與模型推導','帶同學實作 TSP 5.1，解釋每一步的邏輯']],
+['handshake','red','企業倫理','助教',['企業倫理課程教學助理','記錄講師內容並撰寫新聞稿','維護課程系統與公告，支援活動流程'],'https://www.facebook.com/share/p/19HFVRxhh9/','看新聞稿'],
+['clipboard-text','green','整合管理','助教',['整合管理課程與其他科目教學助理','製作桌牌、成績表與計分表','擔任秘書，協調工讀生，也是同學與老師之間的窗口']],
+['coins','gold','投資與貿易','助教',['金融與投資概論、國際貿易實務教學助理','教同學使用證照報名系統','協助點名、支援講師、回答課程問題']]],
+cer:[['vault','blue','信託業業務人員'],['umbrella','blue','人身保險業務員'],['chart-bar','blue','證券商業務員'],['piggy-bank','blue','理財規劃人員'],['chart-line','blue','衍生性商品銷售人員'],['currency-circle-dollar','green','初階外匯人員'],['hand-coins','green','初階授信人員'],['gavel','wood','投信投顧相關法規'],['shield-check','wood','銀行內控與稽核'],['scales','wood','金融常識與職業道德','至 2030/03/31'],['boat','green','國際貿易大會考'],['translate','red','多益 720','2024/12/29']],
+nv:[['magnifying-glass','green','RAG Agents','', ,'zX2wtvRESu6fU0rGyiw8mw'],['chat-circle-text','green','提示工程','', ,'SuDm7F8pRNm58sw1e1Dd2w'],['brain','green','LLM 應用開發','', ,'Qw5ODPlmR7yUkStCTOiK8Q'],['image','green','擴散模型','', ,'uig2zrewQauoZMJtDNyw1w'],['cpu','green','Jetson Nano','', ,'p_77kAjwQh645aLIPqJ7Ww']]};
+// 新增作品：在這裡加一行 [repo 名稱, 圖示, 短標題, 說明, 建立年月, 分類]
+const repos=[
+['','chart-line-up','AitralyzeX','AI 交易回測平台。選股、設定進出場規則，產出績效報表和文字解讀。','','金融研究'],
+['de-identification','detective','去識別化','在瀏覽器裡遮蔽 Word、Excel、PDF 的個資，檔案不會離開電腦。','2026-12','資料處理'],
+['si-org-link','link-simple','組織連結','依 Excel 名單到社會創新平台查組織，自動填回網址。','2026-12','資料處理'],
+['doc-checker','list-checks','報告檢查','檢查圖表編號、格式與數字是否一致，以 Word 註解標在原文上。','2026-12','報告政策'],
+['prompt-generator','magic-wand','提示詞產生器','輸入需求，產生角色、任務、背景與格式齊全的提示詞，內建 18 組模板。','2026-12','學習生活'],
+['patent-search','magnifying-glass','專利檢索','依 Excel 名單到 TIPO 批次檢索專利，彙整成一份 Excel，有免安裝版。','2026-11','金融研究'],
+['Mainland-China-Investors-finding','buildings','陸資查詢','用地址查同址公司，讀取股權狀況，標出有大陸投資人的公司。','2026-11','報告政策'],
+['claude-seo','globe-hemisphere-east','SEO 報告','存放網站 SEO 稽核的中英文報告。','2026-11','學習生活'],
+['claude-skill-review','puzzle-piece','Skills 指南','整理各類 Claude Skills 的分類與用法，每週更新。','2026-11','學習生活'],
+['paper_wordclouds','cloud','專利文字雲','把各家證券公司的專利內容做成文字雲。','2026-09','金融研究'],
+['news-crawler','newspaper','新聞蒐集','輸入公司名稱，產出訪視報告的近兩年新聞 Word 附件。','2026-08','新聞會議'],
+['smart-calendar','calendar-check','排程曆','輸入截止日與時數，自動排進工作日，可串接 LINE Bot。','2026-08','學習生活'],
+['news-radar','broadcast','新聞雷達','每天彙整 AI、貿易關稅與國際新聞，附中文摘要與原始出處。','2026-07','新聞會議'],
+['gri-analyzer','leaf','GRI 分析','讀取永續報告書 PDF，對應 GRI 2021 準則並整理符合度。','2026-05','報告政策'],
+['tax-expenditure-validator','calculator','稅式支出驗證','重算稅式支出評估報告裡的數字，匯出 Excel 驗證結果。','2026-05','報告政策'],
+['toeic-pro','translate','多益學習','單字、文法、每日打卡和小遊戲，單字庫有 2,846 筆。','2026-05','學習生活'],
+['pdf-to-ppt','presentation','PDF 轉簡報','把 PDF 逐頁轉成 PowerPoint。','2026-05','資料處理'],
+['data-formatter','table','格式整理','給原始資料和目標範例，由 AI 對應欄位並轉換格式。','2026-05','資料處理'],
+['vitality-compare','git-diff','生命力比對','串起文章去重、文字探勘、比對分析到格式修正的流程。','2026-05','資料處理'],
+['meet-transcribe','microphone','會議轉錄','錄音轉逐字稿，整理摘要與行動項目，也能即時口譯。','2026-04','新聞會議'],
+['AI_lesson_GAI_HW','basketball','AI 課程作業','NBA 數據分析介面、點餐系統與金融詐欺分析。','2025-10','學習生活'],
+['patent','certificate','專利整理','把下載的專利 XML 解析成 Excel。','2025-07','金融研究'],
+['paper','graduation-cap','碩論程式','效率與市場力量研究的 SAS、Stata 與 Python 程式。','2025-01','金融研究']];
+const live={'':'https://aitralyzex.github.io/','smart-calendar':'https://carolkao-fin.github.io/smart-calendar/','news-crawler':'https://news-crawler.streamlit.app/'};
+const cats={'金融研究':['certificate','red'],'報告政策':['file-text','blue'],'新聞會議':['newspaper','wood'],'資料處理':['table','green'],'學習生活':['book-open','gold']};
+const I=(n,c)=>`<span class="ic ${c}" aria-hidden="true"><i class="ph-fill ph-${n}"></i></span>`;
+const small=t=>!t?'':t[0]==='*'?`<small class="win">${t.slice(1)}</small>`:`<small>${t}</small>`;
+const face=x=>`${I(x[0],x[1])}<b>${x[2]}</b>${small(x[3])}`;
+const card=$('#card');
+const open=x=>{const li=x[4];
+ $('#cb').innerHTML=`${I(x[0],x[1])}<h3 id="ct">${x[2]}</h3>${li.length>1?`<ul class="dots">${li.map(t=>`<li>${t}</li>`).join('')}</ul>`:`<p style="margin-top:10px">${li[0]}</p>`}<div class="say" style="justify-content:center">${(x[5]||[]).map(([u,t])=>`<a href="${u}" style="background:var(--btn);color:#fff">${t}</a>`).join('')}</div>`;
+ card.showModal()};
+const fill=(el,list)=>{el.innerHTML=list.map((x,i)=>x[4]?`<button class="tile" type="button" data-i="${i}">${face(x)}</button>`:x[5]?`<a class="tile" href="${x[5]}">${face(x)}</a>`:`<div class="tile">${face(x)}</div>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button.tile');if(b)open(list[b.dataset.i])}};
+for(const k in T)fill($(`[data-t=${k}]`),T[k].map(x=>k==='nv'?[...x.slice(0,5),'https://learn.nvidia.com/certificates?id='+x[5]]:[...x.slice(0,5),x[5]&&[[x[5],x[6]]]]));
+card.addEventListener('click',e=>{if(e.target===card||e.target.closest('.x'))card.close()});
 
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">金融程式應用課程</div>
-                <div class="exp-org">TEJ 交易策略競賽入選</div>
-              </div>
-              <div class="exp-title">Python 交易策略構思與分析</div>
-              <ul>
-                <li>透過文獻研究，了解交易策略的有效性與應用。</li>
-                <li>將想法與程式碼結合，嘗試應用於實務。</li>
-                <li>與同儕交流想法，整合為最終成果。</li>
-              </ul>
-            </article>
+const bar=$('#bar'),q=$('#q');let cat='全部';
+q.insertAdjacentHTML('beforebegin',['全部',...Object.keys(cats)].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}"><i class="ph-fill ph-${cats[c]?cats[c][0]:'squares-four'}" aria-hidden="true"></i>${c}</button>`).join(''));
+const draw=()=>{const k=q.value.trim().toLowerCase(),r=repos.filter(x=>(cat==='全部'||x[5]===cat)&&x.join(' ').toLowerCase().includes(k));
+ $('#n').textContent=r.length?'':'找不到符合的作品，換個關鍵字或分類試試。';
+ fill($('#repos'),r.map(x=>[x[1],cats[x[5]][1],x[2],live[x[0]]?'*可試用':'',[x[3]+(x[4]?`（${x[4].replace('-','/')}）`:'')],[...(live[x[0]]?[[live[x[0]],'打開來用']]:[]),...(x[0]?[['https://github.com/carolkao-fin/'+x[0],'看 GitHub']]:[])]]))};
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
+ bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+q.addEventListener('input',draw);draw();
 
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">期貨與選擇權期刊投稿入選</div>
-                <div class="exp-org">2024 NEW FUTURES 研討會</div>
-              </div>
-              <div class="exp-title">金融業專利權之應用與效益分析</div>
-              <ul>
-                <li>閱讀相關文獻，了解國內專利權發展近況與金融業應用。</li>
-                <li>蒐集與整理資料，利用數據佐證研究論點。</li>
-                <li>與教授討論研究架構，將觀點融入論述。</li>
-                <li>以共同作者身分參與研討會，協助簡報製作與會務。</li>
-                <li>透過主題論壇，了解金融科技、AI、ESG 等議題發展。</li>
-              </ul>
-              <div class="exp-link">
-                相關資訊：
-                <a href="http://ms.fib.fju.edu.tw/index.php?action=ix-detail&cid=18&id=288" target="_blank" rel="noopener noreferrer">
-                  點擊連結
-                </a>
-              </div>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">生產力與效率研討會投稿入選</div>
-                <div class="exp-org">2025 台灣效率與生產力學會</div>
-              </div>
-              <div class="exp-title">台灣證券業專利權對效率與市場力量影響之研析</div>
-              <ul>
-                <li>蒐集並整理台灣證券業專利資料，建構效率與市場力量實證研究樣本。</li>
-                <li>使用 TEJ、SAS、Stata、frontier 4.1 進行資料清理與模型估計。</li>
-                <li>擔任研討會發表人，說明研究設計與結果並回應專家提問。</li>
-                <li>榮獲 2025 年台灣效率與生產力學術研討會碩士論文組「佳作」。</li>
-              </ul>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">金融科技講座課程提案競賽</div>
-                <div class="exp-org">FinTech × 防治金融詐騙</div>
-              </div>
-              <div class="exp-title">運用 FinTech 防治金融詐騙</div>
-              <ul>
-                <li>分析防詐財損金額與件數，掌握現況。</li>
-                <li>發現國內防詐痛點，參考國外案例提出改善建議。</li>
-                <li>整合組內意見並繪製流程圖，清楚呈現提案架構。</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-
-        <!-- Social Impact & Events -->
-        <div class="exp-section">
-          <div class="exp-section-header">
-            <div class="exp-section-title">Social Impact & Events</div>
-            <div class="exp-section-desc">
-              社會創新工作經驗、公益競賽與大型活動實務。
-            </div>
-          </div>
-          <div class="exp-list">
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">台灣經濟研究院社創平台小編</div>
-                <div class="exp-org">內容上架與資料比對自動化</div>
-              </div>
-              <div class="exp-title">社創平台內容經營與流程規劃</div>
-              <ul>
-                <li>搜尋與永續或創業相關文章，上架至社創平台。</li>
-                <li>協助建立文章比對 ERP 流程，並規劃未來發展方向。</li>
-                <li>經營「IT 幫幫忙」LINE@ 平台，規劃文章排程。</li>
-              </ul>
-              <div class="exp-link">
-                社創平台：
-                <a href="https://startup.sme.gov.tw/sitaiwan/" target="_blank" rel="noopener noreferrer">
-                  社創平台
-                </a>
-              </div>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">2023 挺好 Campus 社群商務競賽</div>
-                <div class="exp-org">公益行銷獎第一名／公益募款獎佳作</div>
-              </div>
-              <div class="exp-title">社群經營與公益募款實務</div>
-              <ul>
-                <li>透過街頭宣傳與募款，學習與民眾有效溝通。</li>
-                <li>與公益機構互動，學習以電子郵件進行專業聯繫。</li>
-                <li>製作成果報告與日常貼文，訓練資訊視覺化能力。</li>
-                <li>經營「心，與你童在」社群（IG / Facebook），練習文案撰寫與 Canva 圖像設計。</li>
-              </ul>
-              <div class="exp-link">
-                Facebook 平台：
-                <a href="https://reurl.cc/OMagLy" target="_blank" rel="noopener noreferrer">
-                  點擊連結
-                </a>
-              </div>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">2024 TiC100 社會創新實踐家工作人員</div>
-                <div class="exp-org">計分與活動支援</div>
-              </div>
-              <ul>
-                <li>了解評分標準並製作 Excel 計分表。</li>
-                <li>隨時觀察現場狀況，提供即時協助。</li>
-                <li>參與決選過程，整理資訊呈現予評審。</li>
-              </ul>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">2024 台灣社會企業學術研討會工作人員</div>
-                <div class="exp-org">活動支援與計分</div>
-              </div>
-              <ul>
-                <li>依評審意見調整計分表，整理最終決議結果。</li>
-                <li>擔任接待人員，協助報到與引導。</li>
-                <li>即時應對突發狀況。</li>
-              </ul>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">2024 SEIE TALK 社創年會工作人員</div>
-                <div class="exp-org">計分與場內支援</div>
-              </div>
-              <ul>
-                <li>協助場內計時並提醒講者。</li>
-                <li>擔任頒獎人員，協助遞交獎牌與感謝狀。</li>
-                <li>即時回應現場狀況。</li>
-              </ul>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">2025 明緯永續創新實踐家工作人員</div>
-                <div class="exp-org">計分與設備維護</div>
-              </div>
-              <ul>
-                <li>依評審需求完成評分表製作。</li>
-                <li>處理會場麥克風問題，確保活動順利進行。</li>
-                <li>整理最終決選結果予評審。</li>
-              </ul>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">輔大金融與國際企業學系活動與試務工作人員</div>
-                <div class="exp-org">迎新、面試與專題發表</div>
-              </div>
-              <ul>
-                <li>協助碩士班迎新活動籌劃，整理會議結論並撰寫文案與拍攝影片。</li>
-                <li>擔任系所面試試務人員，負責計時與引導考生。</li>
-                <li>協助專題活動場地布置、設備調整與流程掌控，擔任司儀與現場協調角色。</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-
-        <!-- Teaching & TA -->
-        <div class="exp-section">
-          <div class="exp-section-header">
-            <div class="exp-section-title">Teaching & TA</div>
-            <div class="exp-section-desc">
-              大學與研究所多門課程之教學助理與計量輔導。
-            </div>
-          </div>
-          <div class="exp-list">
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">天主教輔仁大學計量輔導老師</div>
-                <div class="exp-org">計量經濟學輔導</div>
-              </div>
-              <ul>
-                <li>輔導碩士班學生了解計量經濟學核心概念（假設檢定、模型推導）。</li>
-                <li>將複雜理論轉化為易懂邏輯，協助同學掌握背後意涵。</li>
-                <li>協助實作 TSP 5.1 操作並解釋相關邏輯。</li>
-              </ul>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">整合管理課程與其他科目之教學助理</div>
-                <div class="exp-org">課程與活動行政支援</div>
-              </div>
-              <ul>
-                <li>擔任秘書角色，與工讀生溝通並提供協助。</li>
-                <li>製作桌牌、成績表與計分表等課程所需文件。</li>
-                <li>完整傳達交辦任務並落實執行。</li>
-                <li>解答同學疑問並作為與老師溝通的橋樑。</li>
-              </ul>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">金融與投資概論、國際貿易實務之教學助理</div>
-                <div class="exp-org">證照報名與課堂協助</div>
-              </div>
-              <ul>
-                <li>協助證照報名，教導同學使用報名系統。</li>
-                <li>幫忙課堂點名並提供講師協助。</li>
-                <li>協助同學釐清課程問題，完成秘書與老師交辦事項。</li>
-              </ul>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-role">企業倫理課程教學助理</div>
-                <div class="exp-org">活動與新聞稿撰寫</div>
-              </div>
-              <ul>
-                <li>擔任活動工作人員，協助流程進行。</li>
-                <li>紀錄講師內容並撰寫新聞稿。</li>
-                <li>維護課程系統與公告相關注意事項。</li>
-              </ul>
-              <div class="exp-link">
-                新聞稿平台：
-                <a href="https://www.facebook.com/share/p/19HFVRxhh9/" target="_blank" rel="noopener noreferrer">
-                  點擊連結
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <div>© <span id="year"></span> Carol Kao. Built with HTML &amp; CSS on GitHub Pages.</div>
-      </footer>
-    </main>
-  </div>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+// 島上的小人走到滑鼠指到的地標
+const me=$('#me'),walk=a=>me.style.transform=`translate(${a.dataset.x}px,${a.dataset.y}px)`;
+document.querySelectorAll('#map a').forEach(a=>['pointerenter','focus'].forEach(t=>a.addEventListener(t,()=>walk(a))));
+const links=[...document.querySelectorAll('nav div a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55%'});
+document.querySelectorAll('main section').forEach(s=>spy.observe(s));
+}
+</script>
 </body>
 </html>
-
