@@ -79,6 +79,7 @@ button.tile:hover .ic,a.tile:hover .ic{transform:translateY(-5px)}
 .tile small{font-size:14px;color:var(--soft)}
 .tile small.win{background:#ffc83d;color:#3b2700;border-radius:12px;padding:1px 11px;font-weight:700}
 .plan{display:flex;gap:12px;align-items:flex-start;margin-block:30px 0}.plan i{flex:none;font-size:24px;line-height:1.15;color:var(--accent)}.plan+h3{margin-top:46px}
+.by{color:var(--soft);font-size:15px;margin:4px 0 20px}
 .sm .ic{width:64px;height:64px;font-size:32px;margin-bottom:4px}.sm .tile b{font-size:16px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
 .bar button,.bar input{font:inherit;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 16px}
@@ -194,6 +195,7 @@ footer a{color:inherit}footer span{margin-right:auto}
 <section id="social" class="sand">
 <div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-market"/></svg><h2>社創與活動</h2></div>
 <div class="tiles" data-t="soc"></div>
+<h3>IT 幫幫忙專文</h3><p class="by">文章由平台與合作夥伴撰寫，點圖示直接閱讀。</p><div class="tiles" data-t="art"></div>
 <h3>封面設計</h3>
 <div class="covers" tabindex="0" role="group" aria-label="封面設計，可左右捲動">
 <a href="https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/3680"><img src="article-cover-1.jpg" alt="" loading="lazy">善用 AI，打造更具影響力的社會創新專案</a>
@@ -238,13 +240,22 @@ res:[['certificate','red','證券業專利權','*佳作',['台灣證券業專利
 ['hospital','green','醫院投資案','財務預測',['塭仔圳輔大醫院投資案分析','閱讀醫院財報、訪談執行團隊，建立模型預測現金流量']],
 ['scales','green','企業評價','實習',['若水數位評價實習生','實作企業價值與專利權評價，研究綠能產業並提出併購建議']],
 ['wifi-high','green','網通財報分析','畢業專題',['嘉義大學經濟系畢業專題','從財務比率看企業優劣勢，對照產業現況做整體分析']]],
-soc:[['pencil-line','red','社創平台小編','台經院',['台灣經濟研究院','搜尋永續與創業文章，上架到社創平台','協助建立文章比對流程，規劃後續發展方向','經營「IT 幫幫忙」LINE@，規劃文章排程'],'https://startup.sme.gov.tw/sitaiwan/','前往社創平台'],
+soc:[['pencil-line','red','社創平台小編','台經院',['台灣經濟研究院','搜尋永續與創業文章，上架到社創平台','協助建立文章比對流程，規劃後續發展方向'],'https://startup.sme.gov.tw/sitaiwan/','前往社創平台'],
 ['hand-heart','red','挺好 Campus','*行銷獎第一名',['2023 挺好 Campus 社群商務競賽','公益行銷獎第一名、公益募款獎佳作','上街宣傳募款，與公益機構往來聯繫','經營「心，與你童在」社群，撰寫文案並用 Canva 設計圖像'],'https://reurl.cc/OMagLy','看 Facebook 平台'],
 ['plant','green','明緯永續創新','2025',['2025 明緯永續創新實踐家工作人員','製作評分表、排除麥克風問題、整理決選結果']],
 ['lightbulb','green','TiC100','2024',['2024 TiC100 社會創新實踐家工作人員','製作 Excel 計分表，參與決選並整理資訊給評審']],
 ['users-three','green','社企研討會','2024',['2024 台灣社會企業學術研討會工作人員','依評審意見調整計分表，負責報到與引導']],
 ['timer','green','社創年會','2024',['2024 SEIE TALK 社創年會工作人員','場內計時、提醒講者，擔任頒獎人員']],
 ['microphone-stage','blue','系上活動','輔仁大學',['輔大金融與國際企業學系活動與試務工作人員','籌劃碩士班迎新、支援面試試務','擔任專題活動司儀與現場協調']]],
+// 專文：[圖示, 顏色, 短標題, 小字, 文章編號, 完整標題]
+art:[['shield-warning','blue','資料安全與駭客事件','社創資安之二',4533,'社會創新應用的資安注意事項之二：資料安全與駭客事件處理思維'],
+['list-numbers','red','AI 10 個用法','AI 應用',4496,'AI 10 個不錯的運用方法'],
+['blueprint','blue','資安解決方案','社創資安之一',4427,'社會創新應用的資安注意事項之一：解決方案架構'],
+['robot','red','AI 數位員工','AI 應用',4344,'AI數位員工：小型社會創新組織的新夥伴'],
+['bug-beetle','blue','AI 開發安全與應變','AI 資安之三',4247,'AI 應用的資安防禦之三：AI開發安全與應變'],
+['wifi-high','red','AI × IoT 服務','AI 應用',4184,'AI × IoT：小型社會創新組織也能開始的智慧服務'],
+['shield-check','blue','AI 資安配套','AI 資安之二',4076,'AI 應用的資安防禦之二：AI資安配套方案'],
+['headset','red','AI 客服應用','AI 應用',4027,'AI客服應用：企業服務模式的轉變']],
 tea:[['function','blue','計量經濟學','輔導老師',['天主教輔仁大學計量輔導老師','輔導碩士班學生理解假設檢定與模型推導','帶同學實作 TSP 5.1，解釋每一步的邏輯']],
 ['handshake','red','企業倫理','助教',['企業倫理課程教學助理','記錄講師內容並撰寫新聞稿','維護課程系統與公告，支援活動流程'],'https://www.facebook.com/share/p/19HFVRxhh9/','看新聞稿'],
 ['clipboard-text','green','整合管理','助教',['整合管理課程與其他科目教學助理','製作桌牌、成績表與計分表','擔任秘書，協調工讀生，也是同學與老師之間的窗口']],
@@ -289,9 +300,9 @@ const card=$('#card');
 const open=x=>{const li=x[4];
  $('#cb').innerHTML=`${I(x[0],x[1])}<h3 id="ct">${x[2]}</h3>${li.length>1?`<ul class="dots">${li.map(t=>`<li>${t}</li>`).join('')}</ul>`:`<p style="margin-top:10px">${li[0]}</p>`}<div class="say" style="justify-content:center">${(x[5]||[]).map(([u,t])=>`<a href="${u}" style="background:var(--btn);color:#fff">${t}</a>`).join('')}</div>`;
  card.showModal()};
-const fill=(el,list)=>{el.innerHTML=list.map((x,i)=>x[4]?`<button class="tile" type="button" data-i="${i}">${face(x)}</button>`:x[5]?`<a class="tile" href="${x[5]}">${face(x)}</a>`:`<div class="tile">${face(x)}</div>`).join('');
+const fill=(el,list)=>{el.innerHTML=list.map((x,i)=>x[4]?`<button class="tile" type="button" data-i="${i}">${face(x)}</button>`:x[5]?`<a class="tile" href="${x[5]}"${x[6]?` title="${x[6]}"`:''}>${face(x)}</a>`:`<div class="tile">${face(x)}</div>`).join('');
  el.onclick=e=>{const b=e.target.closest('button.tile');if(b)open(list[b.dataset.i])}};
-for(const k in T)fill($(`[data-t=${k}]`),T[k].map(x=>k==='nv'?[...x.slice(0,5),'https://learn.nvidia.com/certificates?id='+x[5]]:[...x.slice(0,5),x[5]&&[[x[5],x[6]]]]));
+for(const k in T)fill($(`[data-t=${k}]`),T[k].map(x=>k==='nv'?[...x.slice(0,5),'https://learn.nvidia.com/certificates?id='+x[5]]:k==='art'?[...x.slice(0,4),null,'https://startup.sme.gov.tw/sitaiwan/Home/citizensSay/view/'+x[4],x[5]]:[...x.slice(0,5),x[5]&&[[x[5],x[6]]]]));
 card.addEventListener('click',e=>{if(e.target===card||e.target.closest('.x'))card.close()});
 
 const fresh=new Set();
