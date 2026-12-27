@@ -78,6 +78,7 @@ button.tile:hover .ic,a.tile:hover .ic{transform:translateY(-5px)}
 .tile b{font:400 18px/1.35 var(--round);overflow-wrap:anywhere;max-width:100%}
 .tile small{font-size:14px;color:var(--soft)}
 .tile small.win{background:#ffc83d;color:#3b2700;border-radius:12px;padding:1px 11px;font-weight:700}
+.plan{display:flex;gap:12px;align-items:flex-start;margin-block:30px 0}.plan i{flex:none;font-size:24px;line-height:1.15;color:var(--accent)}.plan+h3{margin-top:46px}
 .sm .ic{width:64px;height:64px;font-size:32px;margin-bottom:4px}.sm .tile b{font-size:16px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
 .bar button,.bar input{font:inherit;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 16px}
@@ -212,6 +213,8 @@ footer a{color:inherit}footer span{margin-right:auto}
 <div class="head"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-cove"/></svg><h2>證照與工具</h2></div>
 <div class="tiles sm" data-t="cer"></div>
 <h3>NVIDIA 證書</h3><div class="tiles sm" data-t="nv"></div>
+<h3>AI 工具</h3><div class="tiles" data-t="ai"></div>
+<p class="plan"><i class="ph-fill ph-flag" aria-hidden="true"></i><span><b>未來規劃</b>　了解如何自行透過 vibe coding 建立系統、開發 App，並熟悉程式撰寫的邏輯。</span></p>
 <h3>工具</h3><ul class="tags"><li>Python</li><li>SAS</li><li>Stata</li><li>TEJ</li><li>TSP 5.1</li><li>EViews</li><li>MATLAB</li><li>Frontier 4.1</li><li>Excel</li><li>Word</li><li>Canva</li><li>GitMind</li></ul>
 </section>
 <noscript><section><p>這個網站需要 JavaScript 才能顯示經歷圖示，作品也可以直接看 <a href="https://github.com/carolkao-fin?tab=repositories">GitHub</a>。</p></section></noscript>
@@ -248,6 +251,9 @@ tea:[['function','blue','計量經濟學','輔導老師',['天主教輔仁大學
 ['clipboard-text','green','整合管理','助教',['整合管理課程與其他科目教學助理','製作桌牌、成績表與計分表','擔任秘書，協調工讀生，也是同學與老師之間的窗口']],
 ['coins','gold','投資與貿易','助教',['金融與投資概論、國際貿易實務教學助理','教同學使用證照報名系統','協助點名、支援講師、回答課程問題']]],
 cer:[['vault','blue','信託業業務人員'],['umbrella','blue','人身保險業務員'],['chart-bar','blue','證券商業務員'],['piggy-bank','blue','理財規劃人員'],['chart-line','blue','衍生性商品銷售人員'],['currency-circle-dollar','green','初階外匯人員'],['hand-coins','green','初階授信人員'],['gavel','wood','投信投顧相關法規'],['shield-check','wood','銀行內控與稽核'],['scales','wood','金融常識與職業道德','至 2030/03/31'],['boat','green','國際貿易大會考'],['translate','red','多益 720','2024/12/29']],
+ai:[['chat-circle-dots','red','Claude','規劃與應用',['熟悉各項操作與應用，包含 Skill、Project、MCP、Artifact、排程','於開發前先與 Claude 討論相關盲點並規劃','了解各個模型的使用情境，讓使用的 token 最小化']],
+['terminal-window','blue','Claude Code','開發工具',['透過自然語言開發多項工具，包含語音轉錄、資料比對與資料蒐集工具','利用 Skill 增加任務處理效率與正確性，優化自動化流程','對於機敏資料，採用離線 AI 處理']],
+['bell-ringing','green','Claude Duet','定時巡查',['設定定時掃描任務更新資料至 Notion，增加資料蒐集效率','連接各項應用並啟用最小權限，保護個人資料','由 Duet 定期巡查信箱與行事曆，只在有待回覆信件或期限將至時通知，減少漏接']]],
 nv:[['magnifying-glass','green','RAG Agents','', ,'zX2wtvRESu6fU0rGyiw8mw'],['chat-circle-text','green','提示工程','', ,'SuDm7F8pRNm58sw1e1Dd2w'],['brain','green','LLM 應用開發','', ,'Qw5ODPlmR7yUkStCTOiK8Q'],['image','green','擴散模型','', ,'uig2zrewQauoZMJtDNyw1w'],['cpu','green','Jetson Nano','', ,'p_77kAjwQh645aLIPqJ7Ww']]};
 // 新增作品：在這裡加一行 [repo 名稱, 圖示, 短標題, 說明, 建立年月, 分類]
 const repos=[
